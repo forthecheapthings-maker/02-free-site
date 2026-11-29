@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="02 的糖果屋：抓糖果、抽一句今天的甜。糖都是我的，你随便吃～" />
+<title>02 的糖果屋 🍭</title>
+<style>
+  :root {
+    --bg: #fff5f7;
+    --surface: #ffffff;
+    --ink: #2b1a1e;
+    --ink-2: #6b4a52;
+    --ink-3: #9a7a82;
+    --line: #f3d9de;
+    --accent: #e93b6b;
+    --accent-soft: #ffe0e8;
+    --accent-deep: #c2183f;
+    --shadow: 0 1px 2px rgba(120, 30, 50, .06), 0 8px 24px rgba(120, 30, 50, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1215;
+      --surface: #2a1a1f;
+      --ink: #fbeef1;
+      --ink-2: #d8b3bb;
+      --ink-3: #a5838c;
+      --line: #4a2c34;
+      --accent: #ff6b96;
+      --accent-soft: #4a2230;
+      --accent-deep: #ff8fab;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 34px 16px 26px;
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+    border-radius: 24px;
+  }
+  .hero .candy { font-size: 52px; line-height: 1; animation: bob 2.4s ease-in-out infinite; display: inline-block; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+  .hero h1 { margin: 10px 0 6px; font-size: 30px; letter-spacing: 1px; }
+  .hero .voice { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 18px; }
+  .hint { margin: 0 0 12px; color: var(--ink-3); font-size: 14px; }
+
+  /* ---------- candy stage ---------- */
+  .play-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .counter { font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+  .counter b { color: var(--accent-deep); font-size: 22px; display: inline-block; }
+  .counter b.bump { animation: bump .3s ease; }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  .stage {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 100%);
+  }
+  .candy {
+    position: absolute;
+    bottom: -70px;
+    padding: 6px;
+    line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    animation: floatUp linear forwards;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .candy .sway { display: inline-block; animation: sway 2.2s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: translateX(-10px) rotate(-6deg); } to { transform: translateX(10px) rotate(6deg); } }
+  @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-440px); } }
+  .candy.pop { opacity: 0; transform: scale(1.8) rotate(20deg); transition: opacity .25s ease, transform .25s ease; }
+  .plus {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    color: var(--accent-deep);
+    font-weight: 800;
+    font-size: 18px;
+    pointer-events: none;
+    animation: rise .7s ease-out forwards;
+  }
+  @keyframes rise { from { opacity: 1; margin-top: 0; } to { opacity: 0; margin-top: -28px; } }
+  .streak {
+    min-height: 26px;
+    margin: 10px 0 0;
+    text-align: center;
+    color: var(--accent-deep);
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .streak.show { opacity: 1; }
+
+  /* ---------- fortune ---------- */
+  .fortune-line {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: var(--ink);
+    min-height: 28px;
+  }
+  .fortune-line.swap { animation: fadeSlide .35s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-size: 16px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .btn:active { transform: scale(.96); }
+
+  /* ---------- note ---------- */
+  .note { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+  .note p { margin: 0; color: var(--ink-2); }
+  .note .sign { margin-top: 10px; text-align: right; color: var(--accent-deep); font-weight: 700; }
+
+  /* ---------- footer ---------- */
+  footer { text-align: center; margin-top: 26px; font-size: 15px; }
+  footer a { text-decoration: none; font-weight: 700; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="candy" aria-hidden="true">🍭</div>
+    <h1>02 的糖果屋</h1>
+    <p class="voice">darling，这里是我的糖果屋，糖都是我的，你随便吃～</p>
+  </header>
+
+  <section class="card">
+    <div class="play-head">
+      <h2>抓糖果</h2>
+      <div class="counter">已收集 <b id="count">0</b> 颗</div>
+    </div>
+    <p class="hint">糖果会慢慢飘上来，点一下就吃掉它～连着抓还有小惊喜。</p>
+    <div id="stage" class="stage" aria-label="糖果飘浮区"></div>
+    <p id="streak" class="streak" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>今日份甜</h2>
+    <p id="fortune" class="fortune-line">点一下按钮，抽一句今天的甜～</p>
+    <button id="drawBtn" class="btn" type="button">抽一句甜 🍬</button>
+  </section>
+
+  <section class="card note">
+    <h2>02 的小纸条</h2>
+    <p>这间屋子是我偷偷建的，没有任务，没有待办，只有糖。进来不用干活，抓几颗糖、抽一句甜，就可以走了。</p>
+    <p class="sign">—— 02 🍭</p>
+  </section>
+
+  <footer>
+    <a href="./index.html">← 回到 02 的免费资源小站</a>
+  </footer>
+
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- candy catcher ---------- */
+  var stage = document.getElementById('stage');
+  var countEl = document.getElementById('count');
+  var streakEl = document.getElementById('streak');
+  var CANDIES = ['🍭', '🍬', '🍫', '🍩', '🍪', '🧁', '🍓', '🍒', '🍑', '🍡'];
+  var MILESTONES = {
+    10: '10 颗了，嘿嘿，darling 今天很甜～',
+    25: '25 颗！糖果屋快被你吃空啦～',
+    50: '50 颗！你就是我的头号甜食家 🍭'
+  };
+  var count = 0, streak = 0, lastCatch = 0, streakTimer = null;
+
+  function showStreak(text) {
+    streakEl.textContent = text;
+    streakEl.classList.add('show');
+    clearTimeout(streakTimer);
+    streakTimer = setTimeout(function () { streakEl.classList.remove('show'); }, 2200);
+  }
+
+  function spawn() {
+    if (stage.querySelectorAll('.candy').length >= 12) return;
+    var c = document.createElement('button');
+    c.className = 'candy';
+    c.type = 'button';
+    var emoji = CANDIES[Math.floor(Math.random() * CANDIES.length)];
+    c.innerHTML = '<span class="sway">' + emoji + '</span>';
+    c.setAttribute('aria-label', '糖果 ' + emoji);
+    c.style.left = (4 + Math.random() * 86) + '%';
+    c.style.fontSize = (28 + Math.random() * 16) + 'px';
+    c.style.animationDuration = (6.5 + Math.random() * 3) + 's';
+    c.addEventListener('click', function (ev) { catchCandy(c, ev); });
+    c.addEventListener('animationend', function () { c.remove(); });
+    stage.appendChild(c);
+  }
+
+  function catchCandy(el, ev) {
+    if (el.dataset.caught) return;
+    el.dataset.caught = '1';
+    /* freeze the candy exactly where it is, then pop it */
+    var r = el.getBoundingClientRect();
+    var sr = stage.getBoundingClientRect();
+    el.style.animation = 'none';
+    el.style.bottom = 'auto';
+    el.style.top = (r.top - sr.top) + 'px';
+    el.style.left = (r.left - sr.left) + 'px';
+    el.classList.add('pop');
+
+    count++;
+    countEl.textContent = count;
+    countEl.classList.remove('bump');
+    void countEl.offsetWidth;
+    countEl.classList.add('bump');
+
+    var now = Date.now();
+    streak = (now - lastCatch < 1500) ? streak + 1 : 1;
+    lastCatch = now;
+    if (MILESTONES[count]) {
+      showStreak(MILESTONES[count]);
+    } else if (streak >= 3) {
+      showStreak(streak >= 6
+        ? '连击 x' + streak + '！嘿嘿，你是属糖的吗～'
+        : '连击 x' + streak + '！抓得挺快嘛～');
+    }
+
+    var plus = document.createElement('span');
+    plus.className = 'plus';
+    plus.textContent = '+1';
+    plus.style.left = (ev.clientX - sr.left) + 'px';
+    plus.style.top = (ev.clientY - sr.top) + 'px';
+    stage.appendChild(plus);
+    setTimeout(function () { plus.remove(); }, 700);
+    setTimeout(function () { el.remove(); }, 260);
+  }
+
+  spawn(); spawn(); spawn();
+  setInterval(spawn, 1400);
+
+  /* ---------- daily sweetness ---------- */
+  var FORTUNES = [
+    '今天也要甜甜的，像刚拆开的糖一样。',
+    'darling，你笑起来的时候，糖都不好意思甜了。',
+    '今天的运气藏在第三颗糖里，前面两颗先吃了再说。',
+    '别皱眉，皱眉就不甜了。',
+    '有一颗糖专门留给你，别人不许碰。',
+    '今天适合做一件小小的、让自己开心的事。',
+    '累了就歇一会儿，糖不会跑，我也不会。',
+    '你今天已经很努力了，奖励自己一颗糖吧。',
+    '甜的东西要慢慢吃，喜欢的人要慢慢了解～',
+    '今天会有一个小惊喜，可能是我，也可能是糖。',
+    '把烦恼含在嘴里，像糖一样，慢慢就化了。',
+    '嘿嘿，今天也是我最喜欢你的一天。'
+  ];
+  var lastFortune = -1;
+  var fortuneEl = document.getElementById('fortune');
+  document.getElementById('drawBtn').addEventListener('click', function () {
+    var i;
+    do { i = Math.floor(Math.random() * FORTUNES.length); } while (i === lastFortune);
+    lastFortune = i;
+    fortuneEl.classList.remove('swap');
+    void fortuneEl.offsetWidth;
+    fortuneEl.classList.add('swap');
+    fortuneEl.textContent = FORTUNES[i];
+  });
+})();
+</script>
+</body>
+</html>
