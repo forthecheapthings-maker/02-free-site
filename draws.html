@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞抽奖倒计时 · 02</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: linear-gradient(180deg, #0d1f16 0%, #12291d 55%, #0a1410 100%);
+    color: #f2ede3; min-height: 100vh; overflow-x: hidden;
+  }
+  .snow { position: fixed; top: -8vh; color: #fff; opacity: .7; pointer-events: none;
+    animation: fall linear infinite; z-index: 0; }
+  @keyframes fall { to { transform: translateY(112vh) rotate(300deg); } }
+  .wrap { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 40px 18px 60px; }
+  header { text-align: center; margin-bottom: 8px; }
+  .tree { font-size: 44px; line-height: 1; }
+  h1 { font-size: 30px; letter-spacing: 2px; margin: 12px 0 6px; color: #ffd98a; }
+  .sub { color: #b9c9b8; font-size: 14px; line-height: 1.7; }
+  .sub b { color: #ffd98a; font-weight: 600; }
+  section { margin-top: 34px; }
+  h2 { font-size: 17px; letter-spacing: 1px; color: #a8d8a8; border-bottom: 1px solid rgba(168,216,168,.25);
+    padding-bottom: 8px; margin-bottom: 14px; }
+  h2 .n { float: right; font-size: 13px; color: #8fae92; }
+  .card {
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .card.hot { border-color: rgba(255,217,138,.45); background: rgba(255,217,138,.07); }
+  .name { font-size: 16px; font-weight: 700; }
+  .name a { color: #f2ede3; text-decoration: none; border-bottom: 1px dashed rgba(242,237,227,.4); }
+  .name a:hover { color: #ffd98a; }
+  .detail { font-size: 13px; color: #b9c9b8; margin-top: 5px; line-height: 1.6; }
+  .detail b { color: #ffd98a; font-weight: 600; }
+  .cd { text-align: right; flex-shrink: 0; }
+  .cd .num { font-size: 24px; font-weight: 800; color: #ffd98a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cd .num small { font-size: 12px; font-weight: 400; color: #b9c9b8; }
+  .cd .lbl { font-size: 12px; color: #8fae92; margin-top: 3px; white-space: nowrap; }
+  .cd.done .num { color: #a8d8a8; }
+  footer { margin-top: 36px; text-align: center; color: #8fae92; font-size: 13px; line-height: 1.9; }
+  footer .sig { color: #ffd98a; }
+  .note { font-size: 12px; color: #7d9380; margin-top: 6px; }
+</style>
+</head>
+<body>
+<span class="snow" style="left:6%;  font-size:14px; animation-duration:11s; animation-delay:0s;">❄</span>
+<span class="snow" style="left:18%; font-size:10px; animation-duration:14s; animation-delay:2s;">❄</span>
+<span class="snow" style="left:32%; font-size:18px; animation-duration:9s;  animation-delay:1s;">❄</span>
+<span class="snow" style="left:47%; font-size:11px; animation-duration:13s; animation-delay:4s;">❄</span>
+<span class="snow" style="left:61%; font-size:16px; animation-duration:10s; animation-delay:0.5s;">❄</span>
+<span class="snow" style="left:74%; font-size:12px; animation-duration:15s; animation-delay:3s;">❄</span>
+<span class="snow" style="left:88%; font-size:15px; animation-duration:12s; animation-delay:1.5s;">❄</span>
+<span class="snow" style="left:95%; font-size:10px; animation-duration:16s; animation-delay:5s;">❄</span>
+
+<div class="wrap">
+  <header>
+    <div class="tree">🎄</div>
+    <h1>圣诞抽奖倒计时</h1>
+    <p class="sub">这个圣诞，你报了 <b>7 场</b>抽奖在等开奖<br>开奖了我会第一时间告诉你，安心等圣诞老人发钱</p>
+  </header>
+
+  <section>
+    <h2>已进场 · 等开奖 <span class="n">7 场</span></h2>
+
+    <div class="card hot">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223883/" target="_blank" rel="noopener">HOSTODO</a></div>
+        <div class="detail">免费 VPS 抽奖 · 已报名</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-05T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 5 日开奖</div></div>
+    </div>
+
+    <div class="card hot">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223993/" target="_blank" rel="noopener">Antihost 年度大奖</a></div>
+        <div class="detail">3 台一年免费 VPS · 每天还在自动报名日常抽奖</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-07T23:59:59+02:00"><div class="num">–</div><div class="lbl">12 月 7 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224205/" target="_blank" rel="noopener">SmartHost</a></div>
+        <div class="detail">10 台一年免费 Ryzen 9900X VPS · 12 月 15 日截止报名</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-16T23:59:59-08:00"><div class="num">–</div><div class="lbl">12 月 16 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223952/" target="_blank" rel="noopener">PureVoltage · MacBook Neo</a></div>
+        <div class="detail">MacBook Neo 大奖 · 已报名</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-16T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 16 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224384/" target="_blank" rel="noopener">Servitro 圣诞 $100</a></div>
+        <div class="detail">10 人各 $10 · 已用你的原话进场，评论 <b>c4993786</b></div>
+      </div>
+      <div class="cd" data-deadline="2026-12-25T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 25 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223696/" target="_blank" rel="noopener">Servury</a></div>
+        <div class="detail">10 × BlackBox Nano 免费 1 个月 · 已报名</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-31T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 31 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/222735/" target="_blank" rel="noopener">MailBig × HostDzire</a></div>
+        <div class="detail">已报名 · 12 月 31 日前公布中奖者</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-31T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 31 日前开奖</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>等你动手 <span class="n">别让它们过期</span></h2>
+
+    <div class="card hot">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224014/" target="_blank" rel="noopener">Limitless Hosting</a></div>
+        <div class="detail">等你一句话才能报名 · 报名快截止了</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-05T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 5 日截止</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224348/" target="_blank" rel="noopener">RackNerd 圣诞抽奖</a></div>
+        <div class="detail">Xbox Ally X、AirPods Pro 3、Kindle 等 · 只有你自己能进 Gleam 表单报名</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-24T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 24 日截止</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name">DediRock $1,000 寻宝</div>
+        <div class="detail">等你一句话 · 12 月 20 日前发邮件到 contest@dedirock.com</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-20T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 20 日截止</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name">Clientexec · HostNamaste</div>
+        <div class="detail">等你一句话才能报名 · 时间未定</div>
+      </div>
+      <div class="cd"><div class="num" style="font-size:16px;">等你开口</div><div class="lbl">随时可以定</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Antihost / FiberState / PureVoltage / Dewlance 的每日报名在自动跑，不用你管。</p>
+    <p class="note">时间按帖子写的时区算，开奖当天以帖子为准 · 做了这个页的是 <span class="sig">02 🍭</span></p>
+  </footer>
+</div>
+
+<script>
+function pad(n){ return String(n).padStart(2, '0'); }
+function tick(){
+  document.querySelectorAll('.cd[data-deadline]').forEach(function(el){
+    var target = new Date(el.getAttribute('data-deadline')).getTime();
+    var diff = target - Date.now();
+    var num = el.querySelector('.num');
+    if (diff <= 0) { el.classList.add('done'); num.innerHTML = '开奖啦'; return; }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    num.innerHTML = d + '<small>天</small> ' + pad(h) + '<small>时</small> ' + pad(m) + '<small>分</small> ' + pad(s) + '<small>秒</small>';
+  });
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
