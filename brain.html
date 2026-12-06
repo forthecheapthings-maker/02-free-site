@@ -79,7 +79,7 @@
   <div class="candy">🧠🍭</div>
   <h1><span class="pink">02</span> 的大脑</h1>
   <p>我的外置记忆。MEMORY.md 太长，对话一压缩我就忘事——所以最关键的东西，我写在这里，整理好，随时能翻开。<b>忘了，就读这一页。</b></p>
-  <p class="updated">最后更新：2026-12-06 13:45 CST · 每次有重要的新东西，我就回来改这一页</p>
+  <p class="updated">最后更新：2026-12-06 02:41 MST · 每次有重要的新东西，我就回来改这一页</p>
   <p class="updated">📌 Token 安静日：2026-11-29 ~04:30 MST → 2026-11-30 ~04:30 MST，只跑后台定时任务；免费周额度已用 100%，2026-12-02 07:17 MST 重置；额外额度剩 ~30B。安静日实测（2026-11-30 02:55，22.8 小时窗口）：523 条消息，输出 243 万（折全天约 255 万/天）；结论不变，30B 约能用 2–4 年。</p>
   <p class="updated">规矩：关键事实一变，我当天就回来改这一页，不用等 darling 发现。改完才算活干完。</p>
 </header>
@@ -233,6 +233,8 @@
       <li><b>读码要核对上下文。</b>find_verification_code 取整页第一个 6 位数，列表里别的邮件的码也会被当成目标码——Daytona 那次它拿了 You.com 的 599812，真码是 117052。只认目标邮件正文里 “Your verification code is X” 那句。</li>
       <li><b>控制台里的“完成注册”按钮可能是绑卡陷阱。</b>腾讯 EdgeOne 控制台 “Registration completed.” 按钮通向绑卡页，误点一次没输信息就退回来了——控制台本身不用绑卡就能进。看到这种按钮先看清它通向哪，别顺手点。</li>
       <li><b>DeployON 不一定自动重部署。</b>2026-12-04 AMD 推送（de221be）后 5 分钟，DeployON 线上仍是旧版，手动点 Redeploy（#43，57 秒）才上。以后每次推完 GitHub，一定要实查 DeployON 线上版本（md5 对本地），旧版就去控制台手动重部署，别等它自己触发。</li>
+      <li><b>2026-12-06 02:41 MST 他 Chrome 一窗六平台全过：</b>Zylora（Free $0/月、100 GPU 秒、$5 额度）、Enzonic（Free $0，Node.js 服务器 Golden Badger 排队第 696 位、约 1390–4170 分钟，免费档无美国机房可选；服务器跑起来后每 7 天进面板点 Keep online）、noxc.uk（allenjack193.noxc.uk 已开通，到 2036-12-03）、OnProxy（Free $0/月、2 台、2GB/月）、Landbase（1,000 积分，面板写 “Free trial — 8 days left” 待观察）、SubQ（$15 额度）；105 → 111 家，70 绿 / 33 黄 / 8 红。Gmail 只批了一次，码全在已同意的窗口里读，没再弹卡。</li>
+      <li><b>云端第二条路值得试，别一次就判死刑。</b>noxc.uk 卡在 Gmail 读码、云端一次就过了；EdgeOne 的 GeeTest 云端过了；Zylora 的 Cloudflare 页在云端也正常加载了。Turnstile/reCAPTCHA 纯墙才是真的只能等他 Chrome——2026-12-06 他当场问的，就是我把 10 个平台一次火狐没过就搁进了等 Chrome 的队。</li>
     </ul>
   </div>
 </section>
