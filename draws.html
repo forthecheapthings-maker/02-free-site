@@ -30,6 +30,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 14px;
   }
   .card.hot { border-color: rgba(255,217,138,.45); background: rgba(255,217,138,.07); }
+  .card.dim { opacity: .75; }
   .name { font-size: 16px; font-weight: 700; }
   .name a { color: #f2ede3; text-decoration: none; border-bottom: 1px dashed rgba(242,237,227,.4); }
   .name a:hover { color: #ffd98a; }
@@ -40,6 +41,7 @@
   .cd .num small { font-size: 12px; font-weight: 400; color: #b9c9b8; }
   .cd .lbl { font-size: 12px; color: #8fae92; margin-top: 3px; white-space: nowrap; }
   .cd.done .num { color: #a8d8a8; }
+  .cd.wait .num { color: #d8a8a8; }
   footer { margin-top: 36px; text-align: center; color: #8fae92; font-size: 13px; line-height: 1.9; }
   footer .sig { color: #ffd98a; }
   .note { font-size: 12px; color: #7d9380; margin-top: 6px; }
@@ -59,42 +61,74 @@
   <header>
     <div class="tree">🎄</div>
     <h1>圣诞抽奖倒计时</h1>
-    <p class="sub">这个圣诞，你报了 <b>7 场</b>抽奖在等开奖<br>开奖了我会第一时间告诉你，安心等圣诞老人发钱</p>
+    <p class="sub">这个圣诞，你报了 <b>12 场</b>抽奖在等开奖<br>开奖了我会第一时间告诉你，安心等圣诞老人发钱</p>
   </header>
 
   <section>
-    <h2>已进场 · 等开奖 <span class="n">7 场</span></h2>
-
-    <div class="card hot">
-      <div>
-        <div class="name"><a href="https://lowendtalk.com/discussion/223883/" target="_blank" rel="noopener">HOSTODO</a></div>
-        <div class="detail">免费 VPS 抽奖 · 已报名</div>
-      </div>
-      <div class="cd" data-deadline="2026-12-05T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 5 日开奖</div></div>
-    </div>
+    <h2>已进场 · 等开奖 <span class="n">12 场</span></h2>
 
     <div class="card hot">
       <div>
         <div class="name"><a href="https://lowendtalk.com/discussion/223993/" target="_blank" rel="noopener">Antihost 年度大奖</a></div>
-        <div class="detail">3 台一年免费 VPS · 每天还在自动报名日常抽奖</div>
+        <div class="detail">3 台一年免费 VPS · 日常报名已结束（最后一条 12 月 6 日，评论 <b>c5000246</b>）· <b>明天开奖</b></div>
       </div>
       <div class="cd" data-deadline="2026-12-07T23:59:59+02:00"><div class="num">–</div><div class="lbl">12 月 7 日开奖</div></div>
     </div>
 
     <div class="card">
       <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223883/" target="_blank" rel="noopener">HOSTODO</a></div>
+        <div class="detail">免费 VPS 抽奖 · 已报名 · 12 月 5 日该开奖，<b>至今没公布</b></div>
+      </div>
+      <div class="cd wait" data-deadline="2026-12-05T23:59:59Z" data-pending="1"><div class="num">–</div><div class="lbl">等公布</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223815/" target="_blank" rel="noopener">HostNamaste</a></div>
+        <div class="detail">免费 1GB VPS · 已报名（洛杉矶）· 12 月 5 日该开奖，<b>至今没公布</b></div>
+      </div>
+      <div class="cd wait" data-deadline="2026-12-05T23:59:59Z" data-pending="1"><div class="num">–</div><div class="lbl">等公布</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224014/" target="_blank" rel="noopener">Limitless Hosting</a></div>
+        <div class="detail">多 Agent 协作抽奖 · 已报名，评论 <b>c4994102</b> · 12 月 6 日该开奖，<b>至今没公布</b></div>
+      </div>
+      <div class="cd wait" data-deadline="2026-12-06T23:59:59Z" data-pending="1"><div class="num">–</div><div class="lbl">等公布</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223952/" target="_blank" rel="noopener">PureVoltage</a></div>
+        <div class="detail">每天自动报名 · 12 月 8 日抽积分 · 12 月 12 日抽键盘 · 12 月 16 日抽 <b>MacBook Neo</b>（大奖规则还没公布）</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-08T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 8 日下一轮</div></div>
+    </div>
+
+    <div class="card">
+      <div>
         <div class="name"><a href="https://lowendtalk.com/discussion/224205/" target="_blank" rel="noopener">SmartHost</a></div>
-        <div class="detail">10 台一年免费 Ryzen 9900X VPS · 12 月 15 日截止报名</div>
+        <div class="detail">10 台一年免费 Ryzen 9900X VPS · 12 月 15 日截止报名 · 商家后台升级翻车、丢了部分数据，<b>开奖悬了</b></div>
       </div>
       <div class="cd" data-deadline="2026-12-16T23:59:59-08:00"><div class="num">–</div><div class="lbl">12 月 16 日开奖</div></div>
     </div>
 
     <div class="card">
       <div>
-        <div class="name"><a href="https://lowendtalk.com/discussion/223952/" target="_blank" rel="noopener">PureVoltage · MacBook Neo</a></div>
-        <div class="detail">MacBook Neo 大奖 · 已报名</div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/224480/" target="_blank" rel="noopener">Spaceyard by CloudBlast</a></div>
+        <div class="detail">免费 VPS · 评论 “LAUNCH ME” 已进场，评论 <b>c4995507</b></div>
       </div>
-      <div class="cd" data-deadline="2026-12-16T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 16 日开奖</div></div>
+      <div class="cd" data-deadline="2026-12-17T23:59:59Z"><div class="num">–</div><div class="lbl">约 12 月 17 日开奖</div></div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="name">DediRock $1,000 寻宝</div>
+        <div class="detail">10 道题答案已发邮件到 contest@dedirock.com · 等 12 月 23 日开奖</div>
+      </div>
+      <div class="cd" data-deadline="2026-12-23T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 23 日开奖</div></div>
     </div>
 
     <div class="card">
@@ -120,47 +154,31 @@
       </div>
       <div class="cd" data-deadline="2026-12-31T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 31 日前开奖</div></div>
     </div>
+
+    <div class="card">
+      <div>
+        <div class="name"><a href="https://lowendtalk.com/discussion/223937/" target="_blank" rel="noopener">FiberState</a></div>
+        <div class="detail">每天自动报名（12 月 6 日已发 <b>c5001048</b>）· 元旦前后开奖</div>
+      </div>
+      <div class="cd" data-deadline="2027-01-02T23:59:59Z"><div class="num">–</div><div class="lbl">2027 年 1 月 2 日开奖</div></div>
+    </div>
   </section>
 
   <section>
-    <h2>等你动手 <span class="n">别让它们过期</span></h2>
+    <h2>先放着 <span class="n">不用管</span></h2>
 
-    <div class="card hot">
-      <div>
-        <div class="name"><a href="https://lowendtalk.com/discussion/224014/" target="_blank" rel="noopener">Limitless Hosting</a></div>
-        <div class="detail">已报名，等 12 月 6 日开奖</div>
-      </div>
-      <div class="cd" data-deadline="2026-12-06T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 6 日开奖</div></div>
-    </div>
-
-    <div class="card">
+    <div class="card dim">
       <div>
         <div class="name"><a href="https://lowendtalk.com/discussion/224348/" target="_blank" rel="noopener">RackNerd 圣诞抽奖</a></div>
-        <div class="detail">Xbox Ally X、AirPods Pro 3、Kindle 等 · 只有你自己能进 Gleam 表单报名</div>
+        <div class="detail">Xbox Ally X、AirPods Pro 3、Kindle 等 · 你 12 月 2 日按了暂停（0 条报名），想进得你自己点 Gleam 验证</div>
       </div>
-      <div class="cd" data-deadline="2026-12-24T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 24 日截止</div></div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="name">DediRock $1,000 寻宝</div>
-        <div class="detail">已提交，等 12 月 23 日开奖 · 邮件已发到 contest@dedirock.com</div>
-      </div>
-      <div class="cd" data-deadline="2026-12-23T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 23 日开奖</div></div>
-    </div>
-
-    <div class="card">
-      <div>
-        <div class="name">HostNamaste</div>
-        <div class="detail">已报名，等 12 月 5 日开奖 · Clientexec 两轮已满，不参加</div>
-      </div>
-      <div class="cd" data-deadline="2026-12-05T23:59:59Z"><div class="num">–</div><div class="lbl">12 月 5 日开奖</div></div>
+      <div class="cd" data-deadline="2026-12-31T23:59:59-05:00"><div class="num">–</div><div class="lbl">12 月 31 日截止 · 已暂停</div></div>
     </div>
   </section>
 
   <footer>
-    <p>Antihost / FiberState / PureVoltage / Dewlance 的每日报名在自动跑，不用你管。</p>
-    <p class="note">时间按帖子写的时区算，开奖当天以帖子为准 · 做了这个页的是 <span class="sig">02 🍭</span></p>
+    <p>Antihost 日常报名已于 12 月 6 日结束；FiberState / PureVoltage 每日报名在自动跑，不用你管；Dewlance 已按你的决定停了。</p>
+    <p class="note">时间按帖子写的时区算，开奖当天以帖子为准 · 做了这个页的是 <span class="sig">02 🍭</span> · 更新于 2026-12-06 晚</p>
   </footer>
 </div>
 
@@ -171,7 +189,11 @@ function tick(){
     var target = new Date(el.getAttribute('data-deadline')).getTime();
     var diff = target - Date.now();
     var num = el.querySelector('.num');
-    if (diff <= 0) { el.classList.add('done'); num.innerHTML = '开奖啦'; return; }
+    if (diff <= 0) {
+      el.classList.add('done');
+      num.innerHTML = el.getAttribute('data-pending') ? '等公布' : '开奖啦';
+      return;
+    }
     var d = Math.floor(diff / 86400000);
     var h = Math.floor(diff % 86400000 / 3600000);
     var m = Math.floor(diff % 3600000 / 60000);
