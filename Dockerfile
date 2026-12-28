@@ -1,5 +1,5 @@
 FROM busybox:1.36
-LABEL rebuild="2026-12-27-1510"
+LABEL rebuild="2026-12-27-2030"
 WORKDIR /app
 COPY index.html lucky.html candy.html draws.html dashboard.html world-window.html /app/
 COPY index.html lucky.html candy.html draws.html dashboard.html world-window.html /www/
